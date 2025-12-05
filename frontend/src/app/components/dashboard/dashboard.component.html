@@ -1,0 +1,55 @@
+<div class="container">
+  <div class="header">
+    <h1>Password Manager</h1>
+    <button class="danger" (click)="logout()">Logout</button>
+  </div>
+
+  <div class="error" *ngIf="error">{{ error }}</div>
+  <div class="success" *ngIf="success">{{ success }}</div>
+
+  <button *ngIf="!showForm" (click)="showAddForm()">Add New Password</button>
+
+  <div *ngIf="showForm" style="margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 4px;">
+    <h2>{{ editMode ? 'Edit Password' : 'Add New Password' }}</h2>
+    <div class="form-group">
+      <label>Website</label>
+      <input type="text" [(ngModel)]="currentPassword.website" placeholder="e.g., facebook.com">
+    </div>
+    <div class="form-group">
+      <label>Username/Email</label>
+      <input type="text" [(ngModel)]="currentPassword.username" placeholder="e.g., user@example.com">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" [(ngModel)]="currentPassword.password" placeholder="Enter password">
+    </div>
+    <button (click)="savePassword()">{{ editMode ? 'Update' : 'Save' }}</button>
+    <button class="secondary" (click)="cancelForm()">Cancel</button>
+  </div>
+
+  <table *ngIf="passwords.length > 0">
+    <thead>
+      <tr>
+        <th>Website</th>
+        <th>Username</th>
+        <th>Password</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let pwd of passwords">
+        <td>{{ pwd.website }}</td>
+        <td>{{ pwd.username }}</td>
+        <td><span class="password-display">{{ pwd.password }}</span></td>
+        <td class="actions">
+          <button (click)="editPassword(pwd)">Edit</button>
+          <button class="danger" (click)="deletePassword(pwd._id!)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="passwords.length === 0 && !showForm" style="margin-top: 20px; color: #666;">
+    No passwords stored yet. Click "Add New Password" to get started.
+  </p>
+</div>
